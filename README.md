@@ -5,7 +5,7 @@ My configuration files (macOS and Linux). Every file sits at its path relative t
 ## Contents
 
 - `.claude/CLAUDE.md` — Global security rules for Claude Code (yolo mode safety layer)
-- `.config/ghostty/config` + `titlebar.css` — Ghostty: slim title bar, Catppuccin Mocha, JetBrainsMono Nerd Font, translucent blurred background, cursor-trail shader
+- `.config/ghostty/config` + `titlebar.css` — Ghostty: slim title bar, Catppuccin Mocha, JetBrainsMono Nerd Font, see-through background (80%, no blur), cursor-trail shader
 - `.tmux.conf` — tmux: transparent Catppuccin status bar; window names follow the folder Claude runs in; per-window Claude state markers (spinner = working, green ● = finished, yellow ▲ = waiting on a permission prompt)
 - `.config/fish/conf.d/auto-tmux.fish` — every terminal joins the shared tmux session `main`; new windows start in `~/Dev`
 - `.claude/hooks/tmux-claude-state.sh` + `.claude/settings.hooks.json` — Claude Code hooks that feed the tmux markers and record which conversation runs in each window
