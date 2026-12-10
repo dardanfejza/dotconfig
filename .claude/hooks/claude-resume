@@ -21,8 +21,8 @@ f="${XDG_STATE_HOME:-$HOME/.local/state}/tmux-claude/$key"
 if [ -n "$key" ] && [ -r "$f" ]; then
   IFS='	' read -r sid cwd < "$f"
   # Only trust the record if that conversation belongs to this folder: Claude
-  # stores it as ~/.claude/projects/<folder path with / and . as ->/<id>.jsonl.
-  proj="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(printf '%s' "$PWD" | sed 's|[/.]|-|g')"
+  # stores it as ~/.claude/projects/<folder path, every non-alphanumeric as ->/<id>.jsonl.
+  proj="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(printf '%s' "$PWD" | sed 's|[^A-Za-z0-9]|-|g')"
   if [ -n "$sid" ] && { [ -f "$proj/$sid.jsonl" ] || [ "$cwd" = "$PWD" ]; }; then
     exec claude "$@" --resume "$sid"
   fi
