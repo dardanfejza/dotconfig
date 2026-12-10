@@ -9,11 +9,13 @@ font-family = "JetBrainsMono Nerd Font"
 font-size = 12
 adjust-cell-height = 10%
 
-# Translucent background, blurred by KWin (strength is set in
-# System Settings > Desktop Effects > Blur, not here).
+# See-through background. No blur: with blur, dark windows/wallpaper behind
+# smear into the same dark colour and the window looks solid. For a frosted
+# look instead, set background-blur = true (KWin's blur strength is set in
+# System Settings > Desktop Effects > Blur) and lower the opacity to ~0.55.
 background-opacity = 0.7
 background-opacity-cells = true
-background-blur = true
+background-blur = false
 
 window-padding-x = 12
 window-padding-y = 10
