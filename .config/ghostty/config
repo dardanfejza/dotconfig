@@ -25,9 +25,11 @@ window-padding-y = 10
 window-padding-balance = true
 window-padding-color = extend
 window-theme = ghostty
-# Borderless: no title bar. Move with Meta + left-drag, resize with
-# Meta + right-drag (KDE defaults); close with Alt+F4.
-window-decoration = none
+# Slim title bar: Ghostty's own bar shrunk by titlebar.css (window name +
+# small minimize/maximize/close). For no bar at all: window-decoration = none
+# (then move with Meta + left-drag, resize with Meta + right-drag).
+window-decoration = client
+gtk-custom-css = titlebar.css
 
 cursor-style = block
 cursor-style-blink = false

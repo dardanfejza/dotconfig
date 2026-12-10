@@ -5,7 +5,7 @@ My configuration files (macOS and Linux). Every file sits at its path relative t
 ## Contents
 
 - `.claude/CLAUDE.md` — Global security rules for Claude Code (yolo mode safety layer)
-- `.config/ghostty/config` — Ghostty: Catppuccin Mocha, JetBrainsMono Nerd Font, translucent blurred background, cursor-trail shader
+- `.config/ghostty/config` + `titlebar.css` — Ghostty: slim title bar, Catppuccin Mocha, JetBrainsMono Nerd Font, translucent blurred background, cursor-trail shader
 - `.tmux.conf` — tmux: transparent Catppuccin status bar; window names follow the folder Claude runs in; per-window Claude state markers (spinner = working, green ● = finished, yellow ▲ = waiting on a permission prompt)
 - `.config/fish/conf.d/auto-tmux.fish` — every terminal joins the shared tmux session `main`; new windows start in `~/Dev`
 - `.claude/hooks/tmux-claude-state.sh` + `.claude/settings.hooks.json` — Claude Code hooks that feed the tmux markers and record which conversation runs in each window
@@ -26,7 +26,7 @@ sudo pacman -S --needed ttf-jetbrains-mono-nerd
 git clone https://github.com/sahaj-b/ghostty-cursor-shaders ~/.config/ghostty/shaders
 
 # Configs
-ln -sf "$(pwd)/.config/ghostty/config" ~/.config/ghostty/config
+ln -sf "$(pwd)/.config/ghostty/config" "$(pwd)/.config/ghostty/titlebar.css" ~/.config/ghostty/
 ln -sf "$(pwd)/.tmux.conf" ~/.tmux.conf
 ln -sf "$(pwd)/.config/fish/conf.d/auto-tmux.fish" ~/.config/fish/conf.d/auto-tmux.fish
 mkdir -p ~/.claude/hooks && ln -sf "$(pwd)/.claude/hooks/tmux-claude-state.sh" "$(pwd)/.claude/hooks/claude-resume" ~/.claude/hooks/

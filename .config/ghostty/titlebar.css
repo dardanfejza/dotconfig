@@ -1,0 +1,43 @@
+/* Slim Ghostty title bar (window-decoration = client).
+   Hides the new-tab / tab-overview / menu buttons; keeps the window controls. */
+headerbar,
+headerbar > windowhandle,
+headerbar > windowhandle > box,
+headerbar.titlebar,
+.titlebar {
+  min-height: 22px;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  box-shadow: none;
+}
+headerbar { padding: 0 4px; }
+headerbar .title {
+  font-size: 8pt;
+  font-weight: normal;
+  opacity: 0.6;
+}
+/* Collapse every header button that isn't a window control. */
+headerbar splitbutton,
+headerbar menubutton,
+headerbar button {
+  min-width: 0; min-height: 0; padding: 0; margin: 0;
+  border: none; background: none; opacity: 0;
+  -gtk-icon-size: 0;
+}
+/* ...then restore the minimize / maximize / close controls. */
+headerbar windowcontrols button {
+  min-width: 14px; min-height: 14px; padding: 1px; margin: 0 1px;
+  opacity: 0.7;
+  -gtk-icon-size: 10px;
+}
+headerbar windowcontrols button:hover { opacity: 1; }
+/* KDE's button layout adds the app icon on the left; hide it. */
+windowcontrols image.icon,
+windowcontrols .icon {
+  opacity: 0;
+  -gtk-icon-size: 0;
+  min-width: 0;
+  margin: 0;
+}
