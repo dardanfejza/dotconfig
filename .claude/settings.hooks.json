@@ -66,6 +66,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/tmux-claude-state.sh start",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
