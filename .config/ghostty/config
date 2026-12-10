@@ -25,6 +25,9 @@ window-padding-y = 10
 window-padding-balance = true
 window-padding-color = extend
 window-theme = ghostty
+# Borderless: no title bar. Move with Meta + left-drag, resize with
+# Meta + right-drag (KDE defaults); close with Alt+F4.
+window-decoration = none
 
 cursor-style = block
 cursor-style-blink = false
