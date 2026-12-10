@@ -1,0 +1,51 @@
+# Ghostty config — assembled 2026-12-10 from common open-source setups
+# (folke/dot, omarchy, linkarzu, Gentleman.Dots). Previous: config.bak-2026-12-10
+# Changes to opacity/blur need a full restart:
+#   systemctl --user restart app-com.mitchellh.ghostty.service
+
+# --- Look ---------------------------------------------------------------
+theme = Catppuccin Mocha
+font-family = "JetBrainsMono Nerd Font"
+font-size = 12
+adjust-cell-height = 10%
+
+# See-through background. No blur: with blur, dark windows/wallpaper behind
+# smear into the same dark colour and the window looks solid. For a frosted
+# look instead, set background-blur = true (KWin's blur strength is set in
+# System Settings > Desktop Effects > Blur) and lower the opacity to ~0.55.
+background-opacity = 0.7
+background-opacity-cells = true
+background-blur = false
+
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+window-padding-color = extend
+window-theme = ghostty
+
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+resize-overlay = never
+
+# Cursor trail (Neovide-style smear) from github.com/sahaj-b/ghostty-cursor-shaders,
+# cloned into ./shaders (update: git -C ~/.config/ghostty/shaders pull).
+# Other effects in shaders/ghostty/: cursor_sweep, cursor_tail, ripple_cursor, ...
+# Tweak speed/size at the top of the .glsl file (DURATION, TRAIL_SIZE).
+custom-shader = shaders/ghostty/cursor_warp.glsl
+
+# --- Shell --------------------------------------------------------------
+shell-integration = fish
+shell-integration-features = no-cursor,sudo,title,ssh-env,ssh-terminfo
+app-notifications = no-clipboard-copy
+
+# --- Keys ---------------------------------------------------------------
+# Mac-style copy/paste. keyd turns the Alt key next to space into Ctrl,
+# so Alt+C / Alt+V arrive here as Ctrl+C / Ctrl+V.
+# Copy only fires when text is selected; with no selection Ctrl+C still
+# interrupts the running program as usual.
+keybind = performable:ctrl+c=copy_to_clipboard:mixed
+keybind = ctrl+v=paste_from_clipboard
+keybind = ctrl+shift+r=reload_config
+# Shift+Enter inserts a newline in Claude Code instead of sending.
+keybind = shift+enter=text:\x1b\r
