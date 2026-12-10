@@ -20,8 +20,10 @@ key=$(tmux display -p -t "$TMUX_PANE" '#{?session_grouped,#{session_group},#{ses
 f="${XDG_STATE_HOME:-$HOME/.local/state}/tmux-claude/$key"
 if [ -n "$key" ] && [ -r "$f" ]; then
   IFS='	' read -r sid cwd < "$f"
-  # Only trust the record if it was made in the folder this pane came back in.
-  if [ -n "$sid" ] && [ "$cwd" = "$(pwd -P 2>/dev/null || pwd)" -o "$cwd" = "$PWD" ]; then
+  # Only trust the record if that conversation belongs to this folder: Claude
+  # stores it as ~/.claude/projects/<folder path with / and . as ->/<id>.jsonl.
+  proj="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(printf '%s' "$PWD" | sed 's|[/.]|-|g')"
+  if [ -n "$sid" ] && { [ -f "$proj/$sid.jsonl" ] || [ "$cwd" = "$PWD" ]; }; then
     exec claude "$@" --resume "$sid"
   fi
 fi
