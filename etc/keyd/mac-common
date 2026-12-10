@@ -1,0 +1,44 @@
+# Shared Mac-style layout. Included by default.conf and kinesis.conf,
+# which map the physical keys to the "cmdkey" / "optkey" aliases.
+
+[main]
+# Swap Escape and Caps Lock
+capslock = esc
+esc = capslock
+
+cmdkey = layer(cmd)
+optkey = layer(opt)
+
+# Cmd: acts as Ctrl for anything not listed below
+[cmd:C]
+left = home
+right = end
+up = C-home
+down = C-end
+backspace = macro(S-home backspace)
+q = A-f4
+space = A-space
+tab = swapm(cmd_switch, A-tab)
+
+# Held after Cmd+Tab so Alt stays down and the switcher stays open
+[cmd_switch:A]
+tab = A-tab
+
+[cmd+shift]
+left = S-home
+right = S-end
+up = C-S-home
+down = C-S-end
+3 = print
+4 = M-S-s
+
+# Option: acts as Alt for anything not listed below
+[opt:A]
+left = C-left
+right = C-right
+backspace = C-backspace
+delete = C-delete
+h = left
+j = down
+k = up
+l = right

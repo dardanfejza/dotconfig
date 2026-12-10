@@ -27,7 +27,8 @@ window-padding-color = extend
 window-theme = ghostty
 # Slim title bar: Ghostty's own bar shrunk by titlebar.css (window name +
 # small minimize/maximize/close). For no bar at all: window-decoration = none
-# (then move with Meta + left-drag, resize with Meta + right-drag).
+# (then move with Meta + left-drag in KDE; note keyd maps the physical Windows
+# key to Alt here, so that needs a keyboard with an unmapped Meta key).
 window-decoration = client
 gtk-custom-css = titlebar.css
 
