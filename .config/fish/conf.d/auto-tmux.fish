@@ -13,7 +13,19 @@ if status is-interactive
     if set -q SSH_CONNECTION
         exec tmux new-session -t main -c ~/Dev -s "remote-$fish_pid" \; set-option destroy-unattached on
     else
-        exec tmux new-session -t main -c ~/Dev -s "local-$fish_pid" \; set-option destroy-unattached on \; new-window -c ~/Dev
+        # A Ghostty tab opened by tmux's prefix+c (~/.config/tmux/ghostty-tab.sh)
+        # shows the window tmux just made instead of creating another one.
+        set -l show_window new-window -c ~/Dev
+        set -l handoff (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/ghostty-tmux-handoff
+        if test -f $handoff
+            read -l wid stamp <$handoff
+            rm -f $handoff
+            if test -n "$stamp"; and test (math (date +%s) - $stamp) -le 10
+                and tmux list-windows -a -F '#{window_id}' | string match -q -- $wid
+                set show_window select-window -t $wid
+            end
+        end
+        exec tmux new-session -t main -c ~/Dev -s "local-$fish_pid" \; set-option destroy-unattached on \; $show_window
     end
 end
 

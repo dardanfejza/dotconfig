@@ -56,6 +56,7 @@ for f in \
   .config/ghostty/config \
   .config/ghostty/titlebar.css \
   .tmux.conf \
+  .config/tmux/ghostty-tab.sh \
   .config/fish/config.fish \
   .config/fish/conf.d/auto-tmux.fish \
   .config/fish/conf.d/pure-skip-network-mounts.fish \
