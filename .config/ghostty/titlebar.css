@@ -5,7 +5,7 @@ headerbar > windowhandle,
 headerbar > windowhandle > box,
 headerbar.titlebar,
 .titlebar {
-  min-height: 22px;
+  min-height: 16px;
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
@@ -13,8 +13,26 @@ headerbar.titlebar,
   box-shadow: none;
 }
 headerbar { padding: 0 4px; }
+/* Libadwaita gives the bar's inner boxes, buttons and their icons fixed
+   heights and padding; zero them so min-height above decides. */
+toolbarview > .top-bar,
+.top-bar,
+.top-bar *,
+toolbarview revealer,
+.toolbar,
+headerbar label,
+windowtitle,
+.titlebar > *,
+headerbar > windowhandle > box > *,
+headerbar * {
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
 headerbar .title {
-  font-size: 8pt;
+  font-size: 6.5pt;
   font-weight: normal;
   opacity: 0.6;
 }
@@ -28,9 +46,9 @@ headerbar button {
 }
 /* ...then restore the minimize / maximize / close controls. */
 headerbar windowcontrols button {
-  min-width: 14px; min-height: 14px; padding: 1px; margin: 0 1px;
+  min-width: 10px; min-height: 10px; padding: 0; margin: 1px 1px;
   opacity: 0.7;
-  -gtk-icon-size: 10px;
+  -gtk-icon-size: 7px;
 }
 headerbar windowcontrols button:hover { opacity: 1; }
 /* KDE's button layout adds the app icon on the left; hide it. */
@@ -41,3 +59,6 @@ windowcontrols .icon {
   min-width: 0;
   margin: 0;
 }
+
+/* Overall bar height (17px = ~40% slimmer than Ghostty's default bar). */
+headerbar label, headerbar .title, headerbar windowtitle { min-height: 17px; }
